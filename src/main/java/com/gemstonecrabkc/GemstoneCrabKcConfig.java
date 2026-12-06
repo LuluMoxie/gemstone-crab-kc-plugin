@@ -9,7 +9,6 @@ import net.runelite.client.config.ConfigSection;
 public interface GemstoneCrabKcConfig extends Config
 {
 	String GROUP = "gemstonecrabkc";
-	String DEFAULT_SERVER_URL = "https://www.gemstonecrabkc.com";
 
 	@ConfigSection(
 		name = "Leaderboard sync",
@@ -17,14 +16,6 @@ public interface GemstoneCrabKcConfig extends Config
 		position = 0
 	)
 	String syncSection = "sync";
-
-	@ConfigSection(
-		name = "Advanced",
-		description = "Settings you normally don't need to change",
-		position = 10,
-		closedByDefault = true
-	)
-	String advancedSection = "advanced";
 
 	@ConfigItem(
 		keyName = "syncEnabled",
@@ -61,17 +52,5 @@ public interface GemstoneCrabKcConfig extends Config
 	default boolean chatMessages()
 	{
 		return true;
-	}
-
-	@ConfigItem(
-		keyName = "serverUrl",
-		name = "Server URL",
-		description = "Leaderboard server address. Leave as https://www.gemstonecrabkc.com unless you are testing the website locally.",
-		position = 0,
-		section = advancedSection
-	)
-	default String serverUrl()
-	{
-		return DEFAULT_SERVER_URL;
 	}
 }

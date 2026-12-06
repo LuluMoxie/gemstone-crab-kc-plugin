@@ -39,5 +39,3 @@ Requires Java 11+. From this folder:
 ```
 
 This opens a development RuneLite client with the plugin loaded. To log in with a Jagex account, follow [Using Jagex Accounts](https://github.com/runelite/runelite/wiki/Using-Jagex-Accounts).
-
-To test against a local copy of the website, set **Advanced → Server URL** to `http://localhost:3000`.

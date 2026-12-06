@@ -41,7 +41,6 @@ import net.runelite.client.ui.NavigationButton;
 import net.runelite.client.util.ImageUtil;
 import net.runelite.client.util.LinkBrowser;
 import net.runelite.client.util.Text;
-import okhttp3.HttpUrl;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -54,7 +53,7 @@ public class GemstoneCrabKcPlugin extends Plugin
 {
 	private static final Logger log = LoggerFactory.getLogger(GemstoneCrabKcPlugin.class);
 
-	static final String PLUGIN_VERSION = "1.1.0";
+	static final String PLUGIN_VERSION = "1.1.1";
 
 	/** RuneLite's required wording for features that talk to a 3rd-party server. */
 	static final String THIRD_PARTY_WARNING = "This feature submits your IP address to a 3rd-party server not controlled or verified by RuneLite developers";
@@ -359,7 +358,6 @@ public class GemstoneCrabKcPlugin extends Plugin
 		{
 			case "syncEnabled":
 			case "syncKey":
-			case "serverUrl":
 			case "importGemstoneCrabPlugin":
 				clientThread.invoke(() ->
 				{
@@ -534,7 +532,7 @@ public class GemstoneCrabKcPlugin extends Plugin
 		syncInFlight = true;
 		lastSyncAt = System.currentTimeMillis();
 		panel.setStatus("Syncing...", ColorScheme.LIGHT_GRAY_COLOR);
-		syncClient.sync(config.serverUrl(), key, request,
+		syncClient.sync(key, request,
 			result -> clientThread.invoke(() -> onSyncResult(request, result)));
 	}
 
@@ -738,16 +736,12 @@ public class GemstoneCrabKcPlugin extends Plugin
 
 	private void openLeaderboard()
 	{
-		HttpUrl base = SyncClient.baseUrl(config.serverUrl());
-		LinkBrowser.browse(base != null ? base.toString() : GemstoneCrabKcConfig.DEFAULT_SERVER_URL);
+		LinkBrowser.browse(SyncClient.BASE_URL.toString());
 	}
 
 	private void openSyncPage()
 	{
-		HttpUrl base = SyncClient.baseUrl(config.serverUrl());
-		LinkBrowser.browse(base != null
-			? base.newBuilder().addPathSegment("sync").build().toString()
-			: GemstoneCrabKcConfig.DEFAULT_SERVER_URL + "/sync");
+		LinkBrowser.browse(SyncClient.BASE_URL.newBuilder().addPathSegment("sync").build().toString());
 	}
 
 	@Provides

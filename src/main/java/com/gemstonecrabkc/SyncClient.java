@@ -28,7 +28,8 @@ class SyncClient
 {
 	private static final Logger log = LoggerFactory.getLogger(SyncClient.class);
 	private static final MediaType JSON = MediaType.parse("application/json; charset=utf-8");
-	private static final String SYNC_PATH = "api/plugin/sync";
+	static final HttpUrl BASE_URL = HttpUrl.get("https://www.gemstonecrabkc.com");
+	private static final HttpUrl SYNC_URL = BASE_URL.newBuilder().addPathSegments("api/plugin/sync").build();
 
 	private final OkHttpClient http;
 	private final Gson gson;
@@ -40,25 +41,10 @@ class SyncClient
 		this.gson = gson;
 	}
 
-	static HttpUrl baseUrl(String configured)
+	void sync(String syncKey, SyncRequest body, Consumer<SyncResult> callback)
 	{
-		String value = configured == null || configured.trim().isEmpty()
-			? GemstoneCrabKcConfig.DEFAULT_SERVER_URL
-			: configured.trim();
-		return HttpUrl.parse(value);
-	}
-
-	void sync(String serverUrl, String syncKey, SyncRequest body, Consumer<SyncResult> callback)
-	{
-		HttpUrl base = baseUrl(serverUrl);
-		if (base == null)
-		{
-			callback.accept(SyncResult.error("The server URL in the plugin settings isn't valid."));
-			return;
-		}
-
 		Request request = new Request.Builder()
-			.url(base.newBuilder().addPathSegments(SYNC_PATH).build())
+			.url(SYNC_URL)
 			.header("Authorization", "Bearer " + syncKey.trim())
 			.post(RequestBody.create(JSON, gson.toJson(body)))
 			.build();
